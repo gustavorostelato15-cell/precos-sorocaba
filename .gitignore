@@ -1,0 +1,17 @@
+# Segredos (chaves e senhas) - nunca vão para o GitHub
+.env
+.env.*
+!.env.exemplo
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Node / app
+node_modules/
+dist/
+
+# Saídas temporárias do robô
+robo/saida/
+*.log

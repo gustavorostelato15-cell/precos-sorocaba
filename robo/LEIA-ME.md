@@ -1,0 +1,30 @@
+# Robô de preços
+
+Programa em Python que abre o site de cada mercado com um navegador automático (Playwright),
+copia produto, preço, preço normal e validade, e (em breve) grava no banco de preços.
+
+## Arquivos
+
+| Arquivo | O que faz |
+|---|---|
+| `rodar.py` | Liga o robô: lê a cesta, roda cada mercado, salva o resultado e mostra um resumo |
+| `comum.py` | Peças comuns: ler "R$ 7,49", descobrir o tamanho ("5kg"), calcular preço por kg/litro |
+| `mercados/tenda.py` | Robô do Tenda Atacado (funcionando) |
+| `mercados/carrefour.py` | Robô do Carrefour (pronto, mas o site bloqueia robôs; não roda por padrão) |
+| `saida/` | Resultado de cada dia em `precos-AAAA-MM-DD.json` (não vai para o GitHub) |
+
+## Como rodar no seu computador
+
+Abra o PowerShell na pasta `robo` e rode:
+
+```
+.venv\Scripts\python rodar.py --limite 5
+```
+
+`--limite 5` usa só os 5 primeiros itens da cesta (teste rápido). Sem ele, usa a cesta inteira.
+
+## Pendências
+
+- Tenda: ler as 40 páginas de ofertas (hoje lê só a 1ª).
+- Gravar no Supabase (quando a conta estiver criada).
+- Rodar sozinho todo dia às 6h (GitHub Actions).
