@@ -28,7 +28,7 @@ class Preco:
     origem: str = "site"              # 'site', 'encarte' ou 'enviado'
     link: str | None = None
     termo_busca: str | None = None    # qual item da cesta trouxe este preço
-    coletado_em: str = field(default_factory=lambda: datetime.now().isoformat(timespec="seconds"))
+    coletado_em: str = field(default_factory=lambda: datetime.now().astimezone().isoformat(timespec="seconds"))
 
     def completar(self):
         """Preenche tamanho e preço por kg/litro a partir do nome do produto."""

@@ -6,7 +6,8 @@ Uso (dentro da pasta robo):
     .venv\\Scripts\\python rodar.py --mercados tenda --sem-ofertas
 
 Resultado: robo/saida/precos-AAAA-MM-DD.json e um resumo na tela.
-(Na fase 1, quando o Supabase estiver pronto, os preços também vão para o banco.)
+Se o .env tiver a chave do Supabase, os preços também vão para o banco
+(use --sem-banco para não gravar).
 """
 
 import argparse
@@ -19,6 +20,7 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
+import banco
 from mercados import carrefour, tenda
 
 PASTA = Path(__file__).parent
@@ -43,7 +45,11 @@ def main():
     args.add_argument("--limite", type=int, help="usar só os N primeiros itens da cesta (teste)")
     args.add_argument("--sem-ofertas", action="store_true", help="pular páginas de ofertas")
     args.add_argument("--ver", action="store_true", help="mostrar o navegador na tela")
+    args.add_argument("--sem-banco", action="store_true", help="não gravar no Supabase (só no arquivo)")
     opcoes = args.parse_args()
+    usar_banco = banco.configurado() and not opcoes.sem_banco
+    if not usar_banco:
+        print("Aviso: não vou gravar no banco (sem chave no .env ou --sem-banco).")
 
     termos = ler_cesta()[: opcoes.limite] if opcoes.limite else ler_cesta()
     SAIDA.mkdir(exist_ok=True)
@@ -64,8 +70,17 @@ def main():
             except Exception as e:
                 precos, status, erro = [], "erro", f"{type(e).__name__}: {e}"
                 traceback.print_exc()
-            todos += [p.como_dict() for p in precos]
+            dicts = [p.como_dict() for p in precos]
+            todos += dicts
+            no_banco = "não"
+            if usar_banco:
+                try:
+                    banco.salvar_mercado(nome, dicts, status, erro)
+                    no_banco = "sim"
+                except Exception as e:
+                    no_banco = f"falhou ({e})"
             relatorio.append({
+                "banco": no_banco,
                 "mercado": nome, "status": status, "precos": len(precos),
                 "promocoes": sum(p.em_promocao for p in precos),
                 "segundos": round(time.time() - inicio), "erro": erro,
@@ -80,6 +95,7 @@ def main():
     for r in relatorio:
         print(f"  {r['mercado']:10} {r['status']:5} {r['precos']:5} preços "
               f"({r['promocoes']} em promoção) em {r['segundos']} s"
+              + f"  | banco: {r['banco']}"
               + (f"  ERRO: {r['erro']}" if r["erro"] else ""))
     print(f"Arquivo: {arquivo}")
 
