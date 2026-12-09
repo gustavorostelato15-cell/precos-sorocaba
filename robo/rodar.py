@@ -99,6 +99,10 @@ def main():
               + (f"  ERRO: {r['erro']}" if r["erro"] else ""))
     print(f"Arquivo: {arquivo}")
 
+    # Se algum mercado falhou, termina com erro para o GitHub avisar por e-mail
+    if any(r["status"] != "ok" or r["banco"].startswith("falhou") for r in relatorio):
+        raise SystemExit(1)
+
 
 if __name__ == "__main__":
     main()
