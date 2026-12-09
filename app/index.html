@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Preços Sorocaba</title>
+  <meta name="theme-color" content="#0f7a4a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icone.svg">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Preços Sorocaba</h1>
+    <p id="atualizado" class="atualizado">Carregando preços…</p>
+    <form id="form-busca" class="busca" role="search" autocomplete="off">
+      <input id="campo" type="search" inputmode="search" enterkeyhint="search"
+             placeholder="O que você procura? Ex.: arroz 5kg" aria-label="Pesquisar produto">
+    </form>
+    <div class="filtros" role="group" aria-label="Filtros">
+      <button type="button" class="chip" id="so-promo" aria-pressed="false">Só promoções</button>
+      <button type="button" class="chip" id="ordem" aria-pressed="false">Ordenar: menor preço</button>
+    </div>
+  </header>
+
+  <main>
+    <p id="aviso" class="aviso" hidden></p>
+    <section id="sugestoes" class="sugestoes" aria-label="Sugestões"></section>
+    <ol id="resultados" class="resultados" aria-live="polite"></ol>
+    <p id="contagem" class="contagem"></p>
+  </main>
+
+  <footer class="rodape">
+    Preços copiados dos sites dos mercados. Muitos valem só para compra online no dia;
+    confira na loja.
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
