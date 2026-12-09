@@ -2,5 +2,5 @@
 // por isso pode ficar no app. A chave secreta (sb_secret_) NUNCA entra aqui.
 window.CONFIG = {
   SUPABASE_URL: "https://ygwuzqcucvhxzbzricwl.supabase.co",
-  SUPABASE_CHAVE_PUBLICA: "COLE_AQUI_A_CHAVE_PUBLISHABLE",
+  SUPABASE_CHAVE_PUBLICA: "sb_publishable_b7AT_rUez5LdL5DIyjhNPg_X_3K2NlT",
 };
