@@ -13,7 +13,7 @@ Legenda da coluna "Etapa":
 | Carrefour | mercado.carrefour.com.br (busca) | Texto no site, mas **bloqueia robôs** (tela "Um momento…" para navegador automático, testado em 06/12). O projeto respeita o bloqueio | Sim, catálogo completo | Sim (Campolim e Av. Ipanema) | Manual / encarte |
 | Tenda Atacado | tendaatacado.com.br/promocoes-e-ofertas | Texto no site (790 produtos em oferta, preços aparecem no navegador) | Sim, loja online | A confirmar | 1 |
 | Atacadão | atacadao.com.br (busca) | Loja online, loja escolhida por CEP. **Robô pronto (09/12)**, lê a consulta pública do site | Sim, + preço de atacado (a partir de N unid.) | Sim (Sorocaba Campolim) | 1 ✅ |
-| Pão de Açúcar | paodeacucar.com | Loja online; preços aparecem só no navegador | Sim | A confirmar | 1 |
+| Pão de Açúcar | paodeacucar.com | Loja online, loja escolhida por CEP. **Robô pronto (09/12)**, lê a consulta pública do site | Sim, + "leve 3 pague 2" e "2ª unidade com desconto" | Sim (0660 Campolim) | 1 ✅ |
 | Covabra | covabra.com.br + /jornal-de-ofertas | Loja online com % de desconto + jornal de ofertas | Sim | A confirmar (rede está em 11 cidades da região) | 1 |
 | Barbosa | barbosasupermercados.com.br/tabloides | Loja online + tabloides (só abrem no navegador) | Sim | A confirmar (telefones são da capital) | 1 |
 | Oba Hortifruti | obahortifruti.com.br | Loja online por CEP (só hortifrúti e empório) | Sim | Sim (Campolim e Vila Augusta) | 1 |

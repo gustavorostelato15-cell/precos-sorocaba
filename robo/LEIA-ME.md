@@ -12,6 +12,7 @@ copia produto, preço, preço normal e validade, e (em breve) grava no banco de 
 | `banco.py` | Grava os preços no Supabase (usa a chave secreta do `.env`; sem ela, só salva o arquivo) |
 | `mercados/tenda.py` | Robô do Tenda Atacado (funcionando) |
 | `mercados/atacadao.py` | Robô do Atacadão, loja Sorocaba Campolim (funcionando; não precisa de navegador) |
+| `mercados/paodeacucar.py` | Robô do Pão de Açúcar, loja 0660 Campolim (funcionando; não precisa de navegador) |
 | `mercados/carrefour.py` | Robô do Carrefour (pronto, mas o site bloqueia robôs; não roda por padrão) |
 | `saida/` | Resultado de cada dia em `precos-AAAA-MM-DD.json` (não vai para o GitHub) |
 
