@@ -14,8 +14,8 @@ Legenda da coluna "Etapa":
 | Tenda Atacado | tendaatacado.com.br/promocoes-e-ofertas | Texto no site (790 produtos em oferta, preços aparecem no navegador) | Sim, loja online | A confirmar | 1 |
 | Atacadão | atacadao.com.br (busca) | Loja online, loja escolhida por CEP. **Robô pronto (09/12)**, lê a consulta pública do site | Sim, + preço de atacado (a partir de N unid.) | Sim (Sorocaba Campolim) | 1 ✅ |
 | Pão de Açúcar | paodeacucar.com | Loja online, loja escolhida por CEP. **Robô pronto (09/12)**, lê a consulta pública do site | Sim, + "leve 3 pague 2" e "2ª unidade com desconto" | Sim (0660 Campolim) | 1 ✅ |
-| Covabra | covabra.com.br + /jornal-de-ofertas | Loja online com % de desconto + jornal de ofertas | Sim | A confirmar (rede está em 11 cidades da região) | 1 |
-| Barbosa | barbosasupermercados.com.br/tabloides | Loja online + tabloides (só abrem no navegador) | Sim | A confirmar (telefones são da capital) | 1 |
+| Covabra | covabra.com.br + /jornal-de-ofertas | Loja online com % de desconto + jornal de ofertas | Sim | **Não** (conferido 09/12: sem loja em Sorocaba, site não entrega nem tem retirada no CEP) | fora |
+| Barbosa | barbosasupermercados.com.br/tabloides | Loja online (preços da Loja Taboão, Guarulhos; busca criptografada) + tabloides | Sim | Tem 2 lojas em Sorocaba (Av. Itavuvu e Av. Dom Aguirre), mas o site não deixou escolher loja por CEP (conferido 09/12) | pendente |
 | Oba Hortifruti | obahortifruti.com.br | Loja online por CEP (só hortifrúti e empório) | Sim | Sim (Campolim e Vila Augusta) | 1 |
 | Assaí Atacadista | assai.com.br/ofertas (já abre na loja Sorocaba Santa Rosália) | **Imagens do jornal** (3 páginas), com validade escrita (ex.: 04/12 a 06/12/2026) | Não | Sim, várias lojas | 2 |
 | Rede Bom Lugar | redebomlugar.com.br/ofertas | **Imagens** "Ofertas da semana"; também tem mercadoonline.redebomlugar.com.br | Talvez (loja online, a verificar) | Sim (centro de distribuição em Sorocaba, ~50 lojas na região) | 2 |
