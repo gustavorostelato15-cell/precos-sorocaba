@@ -96,5 +96,8 @@ insert into mercados (id, nome, site, forma_leitura) values
   ('oba',           'Oba Hortifruti',     'https://www.obahortifruti.com.br',          'site'),
   ('assai',         'Assaí Atacadista',   'https://www.assai.com.br/ofertas',          'encarte_imagem'),
   ('bomlugar',      'Rede Bom Lugar',     'https://www.redebomlugar.com.br/ofertas',   'encarte_imagem'),
-  ('tauste',        'Tauste',             'https://institucional.tauste.com.br/ofertas','encarte_imagem')
+  ('tauste',        'Tauste',             'https://institucional.tauste.com.br/ofertas','encarte_imagem'),
+  ('confianca',     'Confiança',          'https://www.confianca.com.br/sorocaba',     'site'),
+  ('domolivio',     'Dom Olívio',         'https://www.domolivio.com.br',              'site'),
+  ('higa',          'Higa Atacado',       'https://www.higa.com.br/folheto-de-ofertas','encarte_imagem')
 on conflict (id) do nothing;

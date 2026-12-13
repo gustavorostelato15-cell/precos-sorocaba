@@ -13,7 +13,11 @@ copia produto, preço, preço normal e validade, e (em breve) grava no banco de 
 | `mercados/tenda.py` | Robô do Tenda Atacado (funcionando) |
 | `mercados/atacadao.py` | Robô do Atacadão, loja Sorocaba Campolim (funcionando; não precisa de navegador) |
 | `mercados/paodeacucar.py` | Robô do Pão de Açúcar, loja 0660 Campolim (funcionando; não precisa de navegador) |
-| `mercados/oba.py` | Robô do Oba Hortifruti, loja Campolim (funcionando; não precisa de navegador) |
+| `mercados/vtex.py` | Parte comum das lojas na plataforma VTEX |
+| `mercados/oba.py` | Robô do Oba Hortifruti, loja Campolim (funcionando; usa o vtex.py) |
+| `mercados/domolivio.py` | Robô do Dom Olívio, loja Sorocaba (funcionando; usa o vtex.py) |
+| `mercados/confianca.py` | Robô do Confiança, preços de Sorocaba (funcionando; usa as categorias, porque o site pede para robôs não usarem a busca) |
+| `mercados/higa.py` | Leitor dos folhetos em PDF do Higa (funcionando; só entram ofertas que valem no dia) |
 | `mercados/carrefour.py` | Robô do Carrefour (pronto, mas o site bloqueia robôs; não roda por padrão) |
 | `saida/` | Resultado de cada dia em `precos-AAAA-MM-DD.json` (não vai para o GitHub) |
 

@@ -21,17 +21,17 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 import banco
-from mercados import atacadao, carrefour, oba, paodeacucar, tenda
+from mercados import atacadao, carrefour, confianca, domolivio, higa, oba, paodeacucar, tenda
 
 PASTA = Path(__file__).parent
 CESTA = PASTA.parent / "cesta-da-familia.csv"
 SAIDA = PASTA / "saida"
 
-MERCADOS = {"carrefour": carrefour, "tenda": tenda, "atacadao": atacadao, "paodeacucar": paodeacucar, "oba": oba}
+MERCADOS = {"carrefour": carrefour, "tenda": tenda, "atacadao": atacadao, "paodeacucar": paodeacucar, "oba": oba, "confianca": confianca, "higa": higa, "domolivio": domolivio}
 # O Carrefour mostra uma tela de verificação anti-robô ("Um momento…") para navegadores
 # automáticos. O projeto respeita esse bloqueio: o Carrefour não roda por padrão e vai
 # entrar pelo encarte/envio manual. Só roda se pedir: --mercados carrefour
-PADRAO = ["tenda", "atacadao", "paodeacucar", "oba"]
+PADRAO = ["tenda", "atacadao", "paodeacucar", "oba", "confianca", "higa", "domolivio"]
 
 
 def ler_cesta() -> list[str]:

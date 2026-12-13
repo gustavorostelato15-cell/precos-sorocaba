@@ -28,6 +28,8 @@ class Preco:
     origem: str = "site"              # 'site', 'encarte' ou 'enviado'
     link: str | None = None
     termo_busca: str | None = None    # qual item da cesta trouxe este preço
+    validade_inicio: str | None = None  # só nos folhetos (ex.: "2026-12-11")
+    validade_fim: str | None = None
     coletado_em: str = field(default_factory=lambda: datetime.now().astimezone().isoformat(timespec="seconds"))
 
     def completar(self):
