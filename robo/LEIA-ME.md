@@ -10,7 +10,7 @@ copia produto, preço, preço normal e validade, e (em breve) grava no banco de 
 | `rodar.py` | Liga o robô: lê a cesta, roda cada mercado, salva o resultado e mostra um resumo |
 | `comum.py` | Peças comuns: ler "R$ 7,49", descobrir o tamanho ("5kg"), calcular preço por kg/litro |
 | `banco.py` | Grava os preços no Supabase (usa a chave secreta do `.env`; sem ela, só salva o arquivo) |
-| `mercados/tenda.py` | Robô do Tenda Atacado (funcionando) |
+| `mercados/tenda.py` | Robô do Tenda Atacado: todas as ofertas e as categorias, só o que tem estoque em Sorocaba |
 | `mercados/atacadao.py` | Robô do Atacadão, loja Sorocaba Campolim (funcionando; não precisa de navegador) |
 | `mercados/paodeacucar.py` | Robô do Pão de Açúcar, loja 0660 Campolim (funcionando; não precisa de navegador) |
 | `mercados/vtex.py` | Parte comum das lojas na plataforma VTEX |
@@ -34,5 +34,4 @@ Os preços vão para o banco automaticamente; `--sem-banco` grava só no arquivo
 
 ## Pendências
 
-- Tenda: ler as 40 páginas de ofertas (hoje lê só a 1ª).
 - Rodar sozinho uma vez por dia, de manhã (GitHub Actions).

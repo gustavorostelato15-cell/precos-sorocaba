@@ -129,3 +129,27 @@ def limpar_texto(texto: str | None) -> str | None:
 def pausa_educada(minimo: float = 1.5, maximo: float = 3.5):
     """Espera um pouco entre páginas para não sobrecarregar o site do mercado."""
     time.sleep(random.uniform(minimo, maximo))
+
+
+def palavras(texto: str) -> list[str]:
+    """'Óleo de Soja 900 ml' -> ['oleo', 'de', 'soja', '900ml']"""
+    texto = re.sub(r"(\d)\s+(kg|g|ml|l|litros?|unidades|rolos)\b", r"\1\2", sem_acento(texto))
+    texto = re.sub(r"(\d)litros?\b", r"\1l", texto)
+    texto = re.sub(r"mu[cz]+arela", "mussarela", texto)   # muçarela, muzzarela
+    return re.findall(r"[a-z0-9]+(?:,\d+[a-z]*)?", texto)
+
+
+def escolher(termo: str, catalogo: dict[str, dict], ofertas: set[str]) -> list[dict]:
+    """Produtos que têm todas as palavras do termo; primeiro os de mesmo tamanho e os em oferta."""
+    todas = palavras(termo)
+    nomes = [w for w in todas if len(w) > 2 and not w[0].isdigit() and w not in ("unidades", "rolos")]
+    tamanhos = [w for w in todas if w[0].isdigit()]
+    achados = []
+    for p in catalogo.values():
+        tem = p["_palavras"]
+        if all(w in tem or w + "s" in tem or w.rstrip("s") in tem for w in nomes):
+            certo = all(t in tem for t in tamanhos)
+            comeca = bool(tem) and tem[0].rstrip("s") == nomes[0].rstrip("s")
+            achados.append(((not comeca, not certo, p["id"] not in ofertas), p))
+    achados.sort(key=lambda x: x[0])
+    return [p for _, p in achados]

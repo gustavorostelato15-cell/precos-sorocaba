@@ -11,10 +11,9 @@ Sorocaba (Bauru, Marília, Jaú e Botucatu têm preços diferentes).
 """
 
 import json
-import re
 import urllib.request
 
-from comum import Preco, pausa_educada, sem_acento
+from comum import Preco, escolher, palavras, pausa_educada
 
 MERCADO_ID = "confianca"
 SITE = "https://www.confianca.com.br"
@@ -51,28 +50,6 @@ def _categoria(cat: str) -> list[dict]:
             return produtos
 
 
-def _palavras(texto: str) -> list[str]:
-    texto = re.sub(r"(\d)\s+(kg|g|ml|l|litros?|unidades|rolos)\b", r"\1\2", sem_acento(texto))
-    texto = re.sub(r"(\d)litros?\b", r"\1l", texto)
-    return re.findall(r"[a-z0-9]+(?:,\d+[a-z]*)?", texto)
-
-
-def _escolher(termo: str, catalogo: dict[str, dict], ofertas: set[str]) -> list[dict]:
-    """Produtos que têm todas as palavras do termo; primeiro os de mesmo tamanho e os em oferta."""
-    todas = _palavras(termo)
-    nomes = [w for w in todas if len(w) > 2 and not w[0].isdigit() and w not in ("unidades", "rolos")]
-    tamanhos = [w for w in todas if w[0].isdigit()]
-    achados = []
-    for p in catalogo.values():
-        tem = p["_palavras"]
-        if all(w in tem or w + "s" in tem or w.rstrip("s") in tem for w in nomes):
-            certo = all(t in tem for t in tamanhos)
-            comeca = bool(tem) and tem[0].rstrip("s") == nomes[0].rstrip("s")
-            achados.append(((not comeca, not certo, p["id"] not in ofertas), p))
-    achados.sort(key=lambda x: x[0])
-    return [p for _, p in achados]
-
-
 def _em_estoque(produtos: list[dict]) -> list[dict]:
     if not produtos:
         return []
@@ -87,12 +64,12 @@ def coletar(navegador, termos: list[str]) -> list[Preco]:
     ofertas = {p["id"] for p in _categoria("l-ofertas")}
     catalogo = {p["id"]: p for cat in CATEGORIAS for p in _categoria(cat) if p.get("active") and p.get("displayName")}
     for p in catalogo.values():
-        p["_palavras"] = _palavras(p["displayName"])
+        p["_palavras"] = palavras(p["displayName"])
 
     resultado, precos = [], {}
     for termo in termos:
         try:
-            escolhidos = _em_estoque(_escolher(termo, catalogo, ofertas)[:40])[:MAX_POR_BUSCA]
+            escolhidos = _em_estoque(escolher(termo, catalogo, ofertas)[:40])[:MAX_POR_BUSCA]
             for p in escolhidos:
                 if p["id"] not in precos:
                     precos[p["id"]] = _pedir(f"prices/{p['id']}").get("skuPrices") or {}

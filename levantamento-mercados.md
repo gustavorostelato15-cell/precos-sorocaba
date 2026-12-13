@@ -11,7 +11,7 @@ Legenda da coluna "Etapa":
 | Mercado | Onde ficam as ofertas | Formato | Preço normal? | Loja em Sorocaba | Etapa |
 |---|---|---|---|---|---|
 | Carrefour | mercado.carrefour.com.br (busca) | Texto no site, mas **bloqueia robôs** (tela "Um momento…" para navegador automático, testado em 06/12). O projeto respeita o bloqueio | Sim, catálogo completo | Sim (Campolim e Av. Ipanema) | Manual / encarte |
-| Tenda Atacado | tendaatacado.com.br/promocoes-e-ofertas | Texto no site (790 produtos em oferta, preços aparecem no navegador) | Sim, loja online | A confirmar | 1 |
+| Tenda Atacado | tendaatacado.com.br/promocoes-e-ofertas | Loja online. **Robô pronto**, lê ofertas e categorias (o site pede para robôs não usarem a busca) | Sim, com estoque por loja | Sim (Av. Itavuvu, 2182, loja 53) | 1 ✅ |
 | Atacadão | atacadao.com.br (busca) | Loja online, loja escolhida por CEP. **Robô pronto (09/12)**, lê a consulta pública do site | Sim, + preço de atacado (a partir de N unid.) | Sim (Sorocaba Campolim) | 1 ✅ |
 | Pão de Açúcar | paodeacucar.com | Loja online, loja escolhida por CEP. **Robô pronto (09/12)**, lê a consulta pública do site | Sim, + "leve 3 pague 2" e "2ª unidade com desconto" | Sim (0660 Campolim) | 1 ✅ |
 | Covabra | covabra.com.br + /jornal-de-ofertas | Loja online com % de desconto + jornal de ofertas | Sim | **Não** (conferido 09/12: sem loja em Sorocaba, site não entrega nem tem retirada no CEP) | fora |

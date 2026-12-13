@@ -9,7 +9,8 @@ const MAX_MOSTRAR = 60;
 const $ = (id) => document.getElementById(id);
 const estado = { precos: [], mercados: {}, soPromo: false, porKg: false, cesta: [] };
 
-const semAcento = (t) => (t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const semAcento = (t) => (t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+  .replace(/mu[cz]+arela/g, "mussarela");   // muçarela, muzzarela e mussarela são a mesma busca
 const reais = (v) => v == null ? "" : v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
 async function pedir(caminho, inicio = 0, fim = 999) {
