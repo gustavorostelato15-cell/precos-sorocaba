@@ -2,7 +2,7 @@
 // (Rápido, funciona sem internet depois da primeira vez e ignora acentos.)
 
 const { SUPABASE_URL, SUPABASE_CHAVE_PUBLICA } = window.CONFIG;
-const COLUNAS = "mercado_id,produto,marca,preco,preco_normal,preco_por_kg_l,unidade,em_promocao,observacao,link,termo_busca,coletado_em";
+const COLUNAS = "mercado_id,produto,marca,preco,preco_normal,preco_por_kg_l,unidade,em_promocao,observacao,link,termo_busca,coletado_em,validade_fim";
 const GUARDADO = "precos-sorocaba-v1";
 const MAX_MOSTRAR = 60;
 
@@ -31,6 +31,9 @@ async function baixarTudo() {
 }
 
 function prepararDados(dados) {
+  // Oferta de folheto vencida não aparece (a data de hoje no formato 2026-12-31, no horário do celular)
+  const hoje = new Date().toLocaleDateString("sv-SE");
+  dados = { ...dados, precos: dados.precos.filter((p) => !p.validade_fim || p.validade_fim >= hoje) };
   estado.mercados = dados.mercados;
   estado.precos = dados.precos.map((p) => ({ ...p, _busca: semAcento(`${p.produto} ${p.marca || ""}`) }));
   estado.cesta = [...new Set(dados.precos.map((p) => p.termo_busca).filter(Boolean))].sort();
