@@ -35,4 +35,4 @@ Os preços vão para o banco automaticamente; `--sem-banco` grava só no arquivo
 ## Pendências
 
 - Tenda: ler as 40 páginas de ofertas (hoje lê só a 1ª).
-- Rodar sozinho todo dia às 6h (GitHub Actions).
+- Rodar sozinho uma vez por dia, de manhã (GitHub Actions).

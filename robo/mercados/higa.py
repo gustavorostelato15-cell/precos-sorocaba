@@ -146,7 +146,7 @@ def ler_folheto(pdf: bytes, url: str, hoje: date | None = None) -> list[Preco]:
         for pagina in doc.pages:
             for it in _ler_pagina(pagina, validade, hoje):
                 por_kg = it["unidade"] == "kg"
-                obs = f"Folheto válido até {it['fim']:%d/%m}"
+                obs = f"Folheto válido até {it['fim']:%d/%m}, página {pagina.page_number}"
                 resultado.append(Preco(
                     mercado_id=MERCADO_ID,
                     produto=it["nome"],
@@ -156,7 +156,7 @@ def ler_folheto(pdf: bytes, url: str, hoje: date | None = None) -> list[Preco]:
                     unidade="kg" if por_kg else None,
                     observacao=("Preço por kg; " if por_kg else "") + obs,
                     origem="encarte",
-                    link=url,
+                    link=f"{url}#page={pagina.page_number}",   # abre o PDF original já na página certa
                     validade_inicio=it["inicio"].isoformat(),
                     validade_fim=it["fim"].isoformat(),
                 ).completar())

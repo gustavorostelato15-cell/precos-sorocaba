@@ -2,7 +2,7 @@
 // (Rápido, funciona sem internet depois da primeira vez e ignora acentos.)
 
 const { SUPABASE_URL, SUPABASE_CHAVE_PUBLICA } = window.CONFIG;
-const COLUNAS = "mercado_id,produto,marca,preco,preco_normal,preco_por_kg_l,unidade,em_promocao,observacao,link,termo_busca,coletado_em,validade_fim";
+const COLUNAS = "mercado_id,produto,marca,preco,preco_normal,preco_por_kg_l,unidade,em_promocao,observacao,link,origem,termo_busca,coletado_em,validade_fim";
 const GUARDADO = "precos-sorocaba-v1";
 const MAX_MOSTRAR = 60;
 
@@ -79,7 +79,7 @@ function pesquisar(texto) {
   // Mesmo produto achado por duas buscas da cesta: mostra uma vez só
   const vistos = new Set();
   return achados.filter((p) => {
-    const id = `${p.mercado_id}|${p.produto}|${p.preco}`;
+    const id = `${p.mercado_id}|${p.produto}|${p.preco}|${p.origem}`;
     return !vistos.has(id) && vistos.add(id);
   });
 }
@@ -87,10 +87,15 @@ function pesquisar(texto) {
 function cartao(p, i) {
   const li = document.createElement("li");
   li.className = "item" + (i === 0 ? " melhor" : "");
-  const nome = p.link ? `<a href="${p.link}" target="_blank" rel="noopener">${esc(p.produto)}</a>` : esc(p.produto);
+  // O cartão inteiro é clicável (ver .produto a::after no estilo): preço de site abre a página
+  // do produto; preço de folheto abre o folheto original do mercado.
+  const folheto = p.origem === "encarte";
+  const temLink = /^https:\/\//.test(p.link || "");
+  const nome = temLink ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.produto)}</a>` : esc(p.produto);
   const un = p.unidade === "l" ? "litro" : "kg";
   li.innerHTML = `
-    <div><span class="mercado">${esc(estado.mercados[p.mercado_id] || p.mercado_id)}</span></div>
+    <div><span class="mercado">${esc(estado.mercados[p.mercado_id] || p.mercado_id)}</span>
+      <span class="origem${folheto ? " folheto" : ""}">${folheto ? "Folheto" : "Site"}</span></div>
     <div class="produto">${nome}</div>
     <div class="precos">
       <span class="preco">${reais(p.preco)}</span>
@@ -101,6 +106,7 @@ function cartao(p, i) {
       ${i === 0 ? `<span class="selo top">${estado.porKg ? "Melhor preço por " + un : "Mais barato"}</span>` : ""}
       ${p.em_promocao ? `<span class="selo promo">Promoção</span>` : ""}
       ${p.observacao ? `<span>${esc(p.observacao)}</span>` : ""}
+      ${temLink ? `<span class="abrir" aria-hidden="true">${folheto ? "Abrir folheto" : "Ver no site"} ›</span>` : ""}
     </div>`;
   return li;
 }

@@ -74,6 +74,7 @@ main { padding: 12px 16px 24px; max-width: 720px; margin: 0 auto; }
 
 .resultados { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .item {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 4px 12px;
@@ -86,6 +87,13 @@ main { padding: 12px 16px 24px; max-width: 720px; margin: 0 auto; }
 .mercado { font-size: .8rem; font-weight: 700; color: var(--verde); text-transform: uppercase; letter-spacing: .03em; }
 .produto { grid-column: 1; font-weight: 500; }
 .produto a { color: inherit; text-decoration: none; }
+.produto a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }  /* cartão inteiro clicável */
+.produto a:focus-visible { outline: none; }
+.produto a:focus-visible::after { outline: 2px solid var(--verde); }
+.origem { margin-left: 6px; padding: 1px 7px; border: 1px solid var(--linha); border-radius: 999px; font-size: .7rem; color: var(--suave); }
+.origem.folheto { border-color: #c98a00; color: #9a6700; }
+@media (prefers-color-scheme: dark) { .origem.folheto { color: #ffd28a; } }
+.abrir { margin-left: auto; font-weight: 700; color: var(--verde); }
 .precos { grid-column: 2; grid-row: 1 / span 2; text-align: right; white-space: nowrap; }
 .preco { font-size: 1.3rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .normal { display: block; font-size: .85rem; color: var(--suave); text-decoration: line-through; }

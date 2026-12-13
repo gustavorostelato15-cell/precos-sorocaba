@@ -15,7 +15,7 @@ import csv
 import json
 import time
 import traceback
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -46,10 +46,22 @@ def main():
     args.add_argument("--sem-ofertas", action="store_true", help="pular páginas de ofertas")
     args.add_argument("--ver", action="store_true", help="mostrar o navegador na tela")
     args.add_argument("--sem-banco", action="store_true", help="não gravar no Supabase (só no arquivo)")
+    args.add_argument("--so-o-que-falta", action="store_true",
+                      help="ler só os mercados ainda não lidos hoje (usado na rotina do GitHub)")
     opcoes = args.parse_args()
     usar_banco = banco.configurado() and not opcoes.sem_banco
     if not usar_banco:
         print("Aviso: não vou gravar no banco (sem chave no .env ou --sem-banco).")
+
+    if opcoes.so_o_que_falta and usar_banco:
+        if datetime.now().hour < 4:
+            print("Antes das 4h os mercados ainda não trocaram os preços. Nada a fazer.")
+            return
+        resolvidos = banco.mercados_resolvidos_hoje()
+        opcoes.mercados = [m for m in opcoes.mercados if m not in resolvidos]
+        print("Falta ler hoje:", ", ".join(opcoes.mercados) or "nada")
+        if not opcoes.mercados:
+            return
 
     termos = ler_cesta()[: opcoes.limite] if opcoes.limite else ler_cesta()
     SAIDA.mkdir(exist_ok=True)

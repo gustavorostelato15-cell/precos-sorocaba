@@ -10,6 +10,7 @@ coleta que deu certo de cada mercado (a visão precos_atuais).
 import json
 import os
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime
 from pathlib import Path
@@ -45,6 +46,19 @@ def _pedir(metodo: str, caminho: str, dados=None, retornar=False):
             return json.loads(texto) if texto else None
     except urllib.error.HTTPError as e:
         raise RuntimeError(f"Supabase respondeu {e.code}: {e.read().decode(errors='replace')[:300]}") from None
+
+
+def mercados_resolvidos_hoje() -> set[str]:
+    """Mercados que não precisam ser lidos de novo hoje: já deram certo ou já falharam 2 vezes.
+
+    O dia do robô começa às 4h, para não contar uma leitura feita de madrugada com preço de ontem.
+    """
+    inicio = datetime.now().astimezone().replace(hour=4, minute=0, second=0, microsecond=0)
+    desde = urllib.parse.quote(inicio.isoformat())
+    coletas = _pedir("GET", f"coletas?select=mercado_id,status&inicio=gte.{desde}") or []
+    certos = {c["mercado_id"] for c in coletas if c["status"] == "ok"}
+    falhas = [c["mercado_id"] for c in coletas if c["status"] == "erro"]
+    return certos | {m for m in falhas if falhas.count(m) >= 2}
 
 
 def iniciar_coleta(mercado_id: str) -> int:
