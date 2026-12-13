@@ -21,13 +21,12 @@ async function pedir(caminho, inicio = 0, fim = 999) {
 }
 
 async function baixarTudo() {
-  const mercados = await pedir("mercados?select=id,nome");
-  const precos = [];
-  for (let inicio = 0; ; inicio += 1000) {
-    const lote = await pedir(`precos_atuais?select=${COLUNAS}&order=id`, inicio, inicio + 999);
-    precos.push(...lote);
-    if (lote.length < 1000) break;
-  }
+  // O banco entrega até 1000 preços por vez. Pedimos vários lotes ao mesmo tempo, porque
+  // um depois do outro a primeira abertura ficava lenta.
+  const lote = (n) => pedir(`precos_atuais?select=${COLUNAS}&order=id`, n * 1000, n * 1000 + 999);
+  const [mercados, ...lotes] = await Promise.all([pedir("mercados?select=id,nome"), ...[0, 1, 2, 3].map(lote)]);
+  while (lotes[lotes.length - 1].length === 1000) lotes.push(await lote(lotes.length));
+  const precos = lotes.flat();
   return { mercados: Object.fromEntries(mercados.map((m) => [m.id, m.nome])), precos, baixadoEm: Date.now() };
 }
 
@@ -48,6 +47,8 @@ async function carregar() {
   if (guardado) {
     prepararDados(JSON.parse(guardado));
     mostrar();
+  } else {
+    $("atualizado").textContent = "Baixando os preços…";
   }
   try {
     const dados = await baixarTudo();
@@ -125,6 +126,11 @@ function mostrar() {
       b.onclick = () => { $("campo").value = termo; mostrar(); };
       $("sugestoes").append(b);
     }
+    return;
+  }
+
+  if (!estado.precos.length) {
+    $("contagem").textContent = $("aviso").hidden ? "Baixando os preços, só um instante…" : "";
     return;
   }
 

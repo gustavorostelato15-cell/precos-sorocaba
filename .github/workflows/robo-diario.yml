@@ -4,7 +4,9 @@ name: Robô de preços (diário)
 
 on:
   schedule:
-    - cron: "0 9 * * *"   # 9h UTC = 6h em Brasília
+    # 8h23 UTC = 5h23 em Brasília. O minuto "quebrado" é de propósito: nas horas cheias
+    # o GitHub fica congestionado e atrasa (já chegou a atrasar 17 horas).
+    - cron: "23 8 * * *"
   workflow_dispatch: {}
 
 permissions:

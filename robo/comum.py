@@ -34,6 +34,8 @@ class Preco:
         """Preenche tamanho e preço por kg/litro a partir do nome do produto."""
         if self.quantidade is None:
             self.quantidade, self.unidade = ler_tamanho(self.produto)
+            if self.unidade in ("kg", "l") and self.quantidade > 50:
+                self.quantidade = self.unidade = None  # erro de digitação no site ("Patinho 500kg")
         if self.preco_por_kg_l is None:
             self.preco_por_kg_l = preco_por_kg_l(self.preco, self.quantidade, self.unidade)
         if self.preco_normal is not None and self.preco_normal > self.preco:
