@@ -51,9 +51,9 @@ def _pedir(metodo: str, caminho: str, dados=None, retornar=False):
 def mercados_resolvidos_hoje() -> set[str]:
     """Mercados que não precisam ser lidos de novo hoje: já deram certo ou já falharam 2 vezes.
 
-    O dia do robô começa às 4h, para não contar uma leitura feita de madrugada com preço de ontem.
+    O dia do robô começa à 1h: as promoções dos mercados viram à meia-noite.
     """
-    inicio = datetime.now().astimezone().replace(hour=4, minute=0, second=0, microsecond=0)
+    inicio = datetime.now().astimezone().replace(hour=1, minute=0, second=0, microsecond=0)
     desde = urllib.parse.quote(inicio.isoformat())
     coletas = _pedir("GET", f"coletas?select=mercado_id,status&inicio=gte.{desde}") or []
     certos = {c["mercado_id"] for c in coletas if c["status"] == "ok"}

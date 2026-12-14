@@ -54,9 +54,10 @@ def main():
         print("Aviso: não vou gravar no banco (sem chave no .env ou --sem-banco).")
 
     if opcoes.so_o_que_falta and usar_banco:
-        if datetime.now().hour < 4:
-            print("Antes das 4h os mercados ainda não trocaram os preços. Nada a fazer.")
-            return
+        agora = datetime.now()
+        if agora.hour < 1:   # espera a 1h em vez de desistir: o GitHub pode não chamar de novo no dia
+            print("Esperando dar 1h, quando os preços do dia novo já estão no ar.")
+            time.sleep((60 - agora.minute) * 60)
         resolvidos = banco.mercados_resolvidos_hoje()
         opcoes.mercados = [m for m in opcoes.mercados if m not in resolvidos]
         print("Falta ler hoje:", ", ".join(opcoes.mercados) or "nada")

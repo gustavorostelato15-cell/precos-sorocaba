@@ -1,11 +1,11 @@
-# Roda o robô de preços uma vez por dia, de manhã, nos computadores do GitHub.
+# Roda o robô de preços uma vez por dia nos computadores do GitHub.
 # Também dá para rodar na hora: aba Actions > "Robô de preços (diário)" > Run workflow.
 name: Robô de preços (diário)
 
 on:
   schedule:
-    # O GitHub atrasa muito as tarefas agendadas (já atrasou 17 horas). Por isso chamamos a
-    # cada 2 horas: a primeira chamada que chegar depois das 4h lê os mercados, e as outras
+    # O GitHub atrasa e até pula tarefas agendadas (em 14/12 só fez uma chamada na noite). Por
+    # isso chamamos a cada 2 horas: a primeira que chegar no dia lê os mercados, e as outras
     # veem que já está tudo lido e terminam sem visitar nenhum site.
     - cron: "23 */2 * * *"
   workflow_dispatch: {}
