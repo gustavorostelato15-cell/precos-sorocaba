@@ -34,4 +34,5 @@ Os preços vão para o banco automaticamente; `--sem-banco` grava só no arquivo
 
 ## Pendências
 
-- Rodar sozinho uma vez por dia, de manhã (GitHub Actions).
+- Rodar sozinho uma vez por dia: GitHub Actions e, neste computador, a tarefa do Windows
+  "Precos Sorocaba - robo diario" (6h30, `rotina_windows.py`, anota em `saida/rotina.log`).
