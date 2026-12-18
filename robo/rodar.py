@@ -18,6 +18,8 @@ import traceback
 from datetime import date, datetime
 from pathlib import Path
 
+from contextlib import nullcontext
+
 from playwright.sync_api import sync_playwright
 
 import banco
@@ -68,9 +70,12 @@ def main():
     SAIDA.mkdir(exist_ok=True)
     todos, relatorio = [], []
 
-    with sync_playwright() as pw:
-        navegador = pw.chromium.launch(headless=not opcoes.ver)
-        contexto = navegador.new_context(locale="pt-BR", viewport={"width": 1366, "height": 900})
+    # Só o Carrefour precisa de navegador; os outros robôs leem direto, sem abrir página.
+    # (Assim a rotina não quebra se o navegador do Playwright sumir numa atualização.)
+    precisa_navegador = "carrefour" in opcoes.mercados
+    with (sync_playwright() if precisa_navegador else nullcontext()) as pw:
+        navegador = pw.chromium.launch(headless=not opcoes.ver) if pw else None
+        contexto = navegador.new_context(locale="pt-BR", viewport={"width": 1366, "height": 900}) if navegador else None
         for nome in opcoes.mercados:
             modulo = MERCADOS[nome]
             inicio = time.time()
@@ -98,7 +103,8 @@ def main():
                 "promocoes": sum(p.em_promocao for p in precos),
                 "segundos": round(time.time() - inicio), "erro": erro,
             })
-        navegador.close()
+        if navegador:
+            navegador.close()
 
     arquivo = SAIDA / f"precos-{date.today().isoformat()}.json"
     arquivo.write_text(json.dumps({"relatorio": relatorio, "precos": todos},
